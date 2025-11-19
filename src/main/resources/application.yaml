@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:/Users/cesar/Documents/Workspace/freshtrack/database/FreshTrack_DB/freshtrack.db
+    username: ""
+    password: ""
+    
+  sql:
+    init:
+      mode: never          
+      data-locations: classpath:data.sql
+      schema-locations: classpath:schema.sql
+
+logging:
+  level:
+    org.springframework.jdbc: debug   # útil para ver las queries
+
+server:
+  port: 9098
+  error:
+    include-message: always
+  servlet:
+    context-path: /api/freshtrack
