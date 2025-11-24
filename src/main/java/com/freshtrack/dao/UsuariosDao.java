@@ -84,7 +84,7 @@ public class UsuariosDao {
 				usuarios.setId(rs.getString("id"));
 				
 				// Por seguridad no traemos el tipo de documento
-				//usuarios.setTipodocumento(rs.getInt("idtipodocumento"));
+				usuarios.setIdtipodocumento(rs.getInt("idtipodocumento"));
 				usuarios.setApellidos(rs.getString("apellidos"));
 				usuarios.setNombres(rs.getString("nombres"));
 				usuarios.setCelular(rs.getString("celular"));

@@ -89,7 +89,7 @@ public List<ListaAlimentos> listaAlimentosPorVencerServices(String id_usuario){
 	
 	try {
 		// Si el objeto es nulo, no se usara y retornara exception
-		listaAlimentosPorVencer=Objects.requireNonNull(alimentosdao.listaTodosAlimentosDao(id_usuario));
+		listaAlimentosPorVencer=Objects.requireNonNull(alimentosdao.listaAlimentosPorVencerDao(id_usuario));
 		return listaAlimentosPorVencer;
 	} catch (Exception e) {
 		logger.error("ERROR en Clase AlimentoServices. listaAlimentosPorVencerServices(String id_usuario) -- " + e.getMessage());

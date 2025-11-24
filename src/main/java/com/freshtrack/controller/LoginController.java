@@ -1,7 +1,8 @@
 package com.freshtrack.controller;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,7 +35,7 @@ public class LoginController {
 			return ResponseEntity.ok("Autorizado");
 		} else {
 			// Retorna credencial incorrecta
-			return ResponseEntity.status(401).body("Credenciales incorrectas o usuario no existe");
+			return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Credenciales incorrectas o usuario no existe");
 		}
 	}
 
@@ -42,13 +43,15 @@ public class LoginController {
 	 * @return
 	 */
 	@GetMapping("/consultartipodocumentos")
-	public ResponseEntity<List<TipoDocumento>> listTipoDocumentoController() {
+	public ResponseEntity<?> listTipoDocumentoController() {
 
 	    LoginServices loginservices = new LoginServices();
 	    List<TipoDocumento> listdocumentos = loginservices.listTipoDocumentoServices();
 
 	    if (listdocumentos.isEmpty()) {
-	        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ArrayList<>());
+	    	Map<String, String> mensaje = new HashMap<>();
+	        mensaje.put("mensaje", "No se obtuvieron los tipos de documentos");
+	        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(mensaje);
 	    }
 	    return ResponseEntity.ok(listdocumentos);
 	}

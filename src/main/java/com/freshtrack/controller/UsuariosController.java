@@ -47,7 +47,7 @@ public class UsuariosController {
 
 		//Se valida que la cedula no este vacia
 		if (id.trim().isEmpty()) {
-			return ResponseEntity.status(HttpStatus.CONFLICT).body(
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).body(
 					"No se pudo procesar la identificacion del usuario. Por favor informe al Proceso de Desarrollo");
 		} else {
 			usuarios.setId(id); // Setemos la cedula
@@ -55,7 +55,7 @@ public class UsuariosController {
 			if (filasInsertadas > 0) {
 				return ResponseEntity.ok("Datos actualizados");
 			} else {
-				return ResponseEntity.status(HttpStatus.CONFLICT).body("No se pudieron actualizar los datos");
+				return ResponseEntity.status(HttpStatus.NO_CONTENT).body("No se pudieron actualizar los datos");
 			}
 		}
 	}
@@ -71,7 +71,7 @@ public class UsuariosController {
 
 		//Se valida que la cedula no este vacia
 		if (id.trim().isEmpty()) {
-			return ResponseEntity.status(HttpStatus.CONFLICT).body(new Usuarios());
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).body(new Usuarios());
 		} else {
 			
 			Usuarios usuarios=new Usuarios();
@@ -81,7 +81,7 @@ public class UsuariosController {
 				usuarios =Objects.requireNonNull(usuariosservices.consultarUsuarioByIdServices(id));
 				return ResponseEntity.ok(usuarios);
 			} catch (Exception e) {
-				return ResponseEntity.status(HttpStatus.CONFLICT).body(new Usuarios());
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new Usuarios());
 			}
 			
 			

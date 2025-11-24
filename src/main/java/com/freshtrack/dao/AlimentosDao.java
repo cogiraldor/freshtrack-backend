@@ -48,12 +48,12 @@ public class AlimentosDao {
 			+ "    a.fechacaducidad,"
 			+ "    CAST(ROUND(julianday(a.fechacaducidad) - julianday('now'))+1 AS INTEGER) AS dias_para_vencerse,"
 			+ "    u.nombres || ' ' || u.apellidos AS usuario_registro"
-			+ "FROM alimentos a"
-			+ "JOIN tipoalimentos ta ON ta.id = a.idtipoalimento"
-			+ "JOIN usuarios u       ON u.id  = a.id_usuario"
-			+ "WHERE a.fechacaducidad >= date('now')"
-			+ "AND u.id=? "
-			+ "ORDER BY dias_para_vencerse";
+			+ " FROM alimentos a"
+			+ " JOIN tipoalimentos ta ON ta.id = a.idtipoalimento"
+			+ " JOIN usuarios u       ON u.id  = a.id_usuario"
+			+ " WHERE a.fechacaducidad >= date('now')"
+			+ " AND u.id=? "
+			+ " ORDER BY dias_para_vencerse";
 
 	
 	/**

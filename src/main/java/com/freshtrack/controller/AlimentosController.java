@@ -1,7 +1,9 @@
 package com.freshtrack.controller;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,7 +35,7 @@ public class AlimentosController {
         if (filasInsertadas > 0) {
             return ResponseEntity.ok("Alimento registrado");
         }
-        return ResponseEntity.status(HttpStatus.CONFLICT)
+        return ResponseEntity.status(HttpStatus.NO_CONTENT)
                              .body("Alimento no registrado");
     }
 	
@@ -42,13 +44,15 @@ public class AlimentosController {
 	 * @return
 	 */
 	@GetMapping("/consultartipoalimentos")
-	public ResponseEntity<List<TipoAlimento>> listTipoDocumentoController() {
+	public ResponseEntity<?> listTipoDocumentoController() {
 
 		AlimentosServices alimentosservices = new AlimentosServices();
 	    List<TipoAlimento> listalimentos = alimentosservices.listTipoAlimentoServices();
 
 	    if (listalimentos.isEmpty()) {
-	        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ArrayList<>());
+	    	Map<String, String> mensaje = new HashMap<>();
+	        mensaje.put("mensaje", "No tiene alimentos registrados");
+	        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(mensaje);
 	    }
 	    return ResponseEntity.ok(listalimentos);
 	}
@@ -58,13 +62,15 @@ public class AlimentosController {
 	 * @return
 	 */
 	@GetMapping("/consultartodosalimentos/{id}")
-	public ResponseEntity<List<ListaAlimentos>> listaTodosAlimentosController(@PathVariable String id) {
+	public ResponseEntity<?> listaTodosAlimentosController(@PathVariable String id) {
 
 		AlimentosServices alimentosservices = new AlimentosServices();
 	    List<ListaAlimentos> listaTodosAlimentos = alimentosservices.listaTodosAlimentoServices(id);
 
 	    if (listaTodosAlimentos.isEmpty()) {
-	        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ArrayList<>());
+	    	Map<String, String> mensaje = new HashMap<>();
+	        mensaje.put("mensaje", "No tiene alimentos registrados");
+	        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(mensaje);
 	    }
 	    return ResponseEntity.ok(listaTodosAlimentos);
 	}
